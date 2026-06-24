@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0D1B3E;
+  --foreground: #ffffff;
+
+  /* Number pop-in */
+  --digit-dur: 520ms;
+  --digit-dist: 10px;
+  --digit-stagger: 60ms;
+  --digit-blur: 5px;
+  --digit-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Card enter */
+  --card-enter-dur: 500ms;
+  --card-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 숫자 pop-in keyframe */
+@keyframes digit-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--digit-dist));
+    filter: blur(var(--digit-blur));
+  }
+}
+
+/* 카드 enter keyframe */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+}
+
+.animate-digit {
+  display: inline-block;
+  animation: digit-enter var(--digit-dur) var(--digit-ease) both;
+}
+.animate-digit-stagger-1 { animation-delay: var(--digit-stagger); }
+.animate-digit-stagger-2 { animation-delay: calc(var(--digit-stagger) * 2); }
+
+/* prefers-reduced-motion 가드 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-digit { animation: none; }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet 지도 타일 — MBC 블루 톤 필터 */
+.map-tiles-blue {
+  filter: grayscale(0.15) hue-rotate(192deg) saturate(0.65) brightness(0.78) contrast(1.05);
+}
+
+/* Leaflet 기본 마커 이미지 경로 override (Next.js 환경) */
+.leaflet-container {
+  background: #0a1628;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D1B3E;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A3F8A;
+  border-radius: 3px;
+}
